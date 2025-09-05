@@ -27,23 +27,20 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-gray-50 text-gray-800`}
       >
         <header 
-          style={{
-            padding: '1rem 2rem',
-            borderBottom: '1px solid #eee',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}
+          className="bg-white shadow-sm py-4 px-6 flex justify-between items-center border-b border-gray-200"
         >
-          <Link href="/" style={{ textDecoration: 'none', color: 'inherit', fontWeight: 'bold', fontSize: '1.5rem' }}>
+          <Link href="/" className="text-2xl font-extrabold text-blue-600 hover:text-blue-700 transition-colors">
             Marcela's Shop
           </Link>
           <CartIcon />
         </header>
-        <main>{children}</main>
+        <main className="flex-grow container mx-auto px-4 py-8">{children}</main>
+        <footer className="bg-gray-800 text-white py-6 text-center text-sm">
+          <p>&copy; {new Date().getFullYear()} Marcela's Shop. Todos los derechos reservados.</p>
+        </footer>
       </body>
     </html>
   );

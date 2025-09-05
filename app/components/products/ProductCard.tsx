@@ -10,15 +10,17 @@ type Product = {
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/product/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-      <div style={{ border: '1px solid #ddd', padding: '1rem', borderRadius: '8px' }}>
+    <Link href={`/product/${product.id}`} className="block group">
+      <div className="border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 bg-white">
         <img 
           src={product.imagen_url} 
           alt={product.nombre} 
-          style={{ width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: '4px' }} 
+          className="w-full h-48 object-cover object-center rounded-t-lg group-hover:scale-105 transition-transform duration-300"
         />
-        <h3 style={{ marginTop: '1rem', fontSize: '1.1rem' }}>{product.nombre}</h3>
-        <p style={{ marginTop: '0.5rem', fontSize: '1.2rem', fontWeight: 'bold' }}>${product.precio}</p>
+        <div className="p-4">
+          <h3 className="text-lg font-semibold text-gray-800 group-hover:text-blue-600 transition-colors duration-300 truncate">{product.nombre}</h3>
+          <p className="mt-2 text-xl font-bold text-gray-900">${product.precio.toFixed(2)}</p>
+        </div>
       </div>
     </Link>
   );

@@ -11,36 +11,42 @@ export default async function ProductsPage() {
   }
 
   return (
-    <section>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1>Gestión de Productos</h1>
+    <section className="container mx-auto px-4 py-8">
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold text-gray-800">Gestión de Productos</h1>
         <Link href="/admin/products/new">
-          <button>+ Nuevo Producto</button>
+          <button className="bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+            + Nuevo Producto
+          </button>
         </Link>
       </div>
       
-      <div style={{ marginTop: '2rem' }}>
-        <h2>Lista de Productos</h2>
+      <div className="bg-white p-6 rounded-lg shadow-md">
+        <h2 className="text-xl font-semibold text-gray-700 mb-4">Lista de Productos</h2>
         {products && products.length > 0 ? (
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+          <ul className="divide-y divide-gray-200">
             {products.map((product) => (
-              <li key={product.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ccc', padding: '10px 0' }}>
-                <span>{product.nombre} - ${product.precio}</span>
-                <div>
-                  <Link href={`/admin/products/edit/${product.id}`} style={{ marginRight: '10px' }}>
-                    <button>Editar</button>
+              <li key={product.id} className="flex justify-between items-center py-4">
+                <span className="text-lg font-medium text-gray-900">{product.nombre} - <span className="text-gray-600">${product.precio.toFixed(2)}</span></span>
+                <div className="flex items-center space-x-2">
+                  <Link href={`/admin/products/edit/${product.id}`}>
+                    <button className="bg-yellow-500 text-white py-1 px-3 rounded-md text-sm font-medium hover:bg-yellow-600 transition-colors duration-200">
+                      Editar
+                    </button>
                   </Link>
-                  <form action={deleteProduct} style={{ display: 'inline' }}>
+                  <form action={deleteProduct} className="inline-block">
                     <input type="hidden" name="id" value={product.id} />
                     <input type="hidden" name="imageUrl" value={product.imagen_url} />
-                    <button type="submit">Eliminar</button>
+                    <button type="submit" className="bg-red-500 text-white py-1 px-3 rounded-md text-sm font-medium hover:bg-red-600 transition-colors duration-200">
+                      Eliminar
+                    </button>
                   </form>
                 </div>
               </li>
             ))}
           </ul>
         ) : (
-          <p>No hay productos para mostrar.</p>
+          <p className="text-center text-gray-600">No hay productos para mostrar.</p>
         )}
       </div>
     </section>

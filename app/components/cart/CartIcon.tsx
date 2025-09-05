@@ -8,8 +8,6 @@ export default function CartIcon() {
   const [isCartOpen, setIsCartOpen] = useState(false)
   const items = useCartStore((state) => state.items)
   
-  // Este truco con useEffect y estado local previene errores de hidratación
-  // entre el servidor (que no tiene carrito) y el cliente (que sí lo tiene en localStorage)
   const [hydrated, setHydrated] = useState(false)
   useEffect(() => {
     setHydrated(true)
@@ -19,24 +17,10 @@ export default function CartIcon() {
 
   return (
     <>
-      <button onClick={() => setIsCartOpen(true)} style={{ position: 'relative', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.5rem' }}>
-        <span>🛒</span>
+      <button onClick={() => setIsCartOpen(true)} className="relative p-2 rounded-full hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <span className="text-2xl">🛒</span>
         {totalItems > 0 && (
-          <span style={{
-            position: 'absolute',
-            top: '-5px',
-            right: '-10px',
-            background: 'red',
-            color: 'white',
-            borderRadius: '50%',
-            width: '22px',
-            height: '22px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '12px',
-            fontWeight: 'bold'
-          }}>
+          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
             {totalItems}
           </span>
         )}

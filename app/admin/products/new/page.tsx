@@ -6,35 +6,50 @@ export default async function NewProductPage() {
   const { data: categories } = await supabase.from('Categorias').select('*')
 
   return (
-    <section>
-      <h1>Crear Nuevo Producto</h1>
-      <form action={addProduct}>
-        <p><label htmlFor="nombre">Nombre del Producto</label><br />
-        <input type="text" name="nombre" required /></p>
+    <section className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold text-gray-800 mb-6">Crear Nuevo Producto</h1>
+      <form action={addProduct} className="bg-white p-6 rounded-lg shadow-md space-y-4">
+        <div>
+          <label htmlFor="nombre" className="block text-sm font-medium text-gray-700 mb-1">Nombre del Producto</label>
+          <input type="text" name="nombre" required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+        </div>
 
-        <p><label htmlFor="descripcion">Descripción</label><br />
-        <textarea name="descripcion"></textarea></p>
+        <div>
+          <label htmlFor="descripcion" className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+          <textarea name="descripcion" className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+        </div>
 
-        <p><label htmlFor="precio">Precio</label><br />
-        <input type="number" name="precio" step="0.01" required /></p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="precio" className="block text-sm font-medium text-gray-700 mb-1">Precio</label>
+            <input type="number" name="precio" step="0.01" required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+          </div>
+          <div>
+            <label htmlFor="stock" className="block text-sm font-medium text-gray-700 mb-1">Stock</label>
+            <input type="number" name="stock" required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+          </div>
+        </div>
 
-        <p><label htmlFor="stock">Stock</label><br />
-        <input type="number" name="stock" required /></p>
+        <div>
+          <label htmlFor="categoria_id" className="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
+          <select name="categoria_id" required defaultValue="" className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+            <option value="" disabled>Selecciona una categoría</option>
+            {categories?.map(category => (
+              <option key={category.id} value={category.id}>
+                {category.nombre_categoria}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <p><label htmlFor="categoria_id">Categoría</label><br />
-        <select name="categoria_id" required defaultValue="">
-          <option value="" disabled>Selecciona una categoría</option>
-          {categories?.map(category => (
-            <option key={category.id} value={category.id}>
-              {category.nombre_categoria}
-            </option>
-          ))}
-        </select></p>
+        <div>
+          <label htmlFor="imagen" className="block text-sm font-medium text-gray-700 mb-1">Imagen del Producto</label>
+          <input type="file" name="imagen" accept="image/*" required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+        </div>
 
-        <p><label htmlFor="imagen">Imagen del Producto</label><br />
-        <input type="file" name="imagen" accept="image/*" required /></p>
-
-        <button type="submit">Crear Producto</button>
+        <button type="submit" className="w-full bg-blue-600 text-white py-2 px-4 rounded-md font-semibold hover:bg-blue-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+          Crear Producto
+        </button>
       </form>
     </section>
   )
